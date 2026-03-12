@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "authoritative_roots": [
+    "src",
+    "apps",
+    "packages",
+    "services",
+    "libs",
+    "api",
+    "docs",
+    "scripts"
+  ],
+  "active_code_roots": [
+    "src",
+    "apps",
+    "packages",
+    "services",
+    "libs",
+    "api",
+    "scripts"
+  ],
+  "noise_globs": {
+    "legacy_files": "legacy/**",
+    "archive_files": "archive/**",
+    "dist_files": "dist/**",
+    "build_files": "build/**",
+    "coverage_files": "coverage/**",
+    "vite_cache_files": ".vite/**",
+    "next_build_files": ".next/**",
+    "runtime_uploads": "uploads/**"
+  },
+  "duplicate_source_roots": [
+    "src",
+    "apps",
+    "packages"
+  ],
+  "required_docs": [
+    "AGENTS.md",
+    "docs/architecture/README.md",
+    "docs/references/commands.md",
+    "docs/RELIABILITY.md",
+    "docs/SECURITY.md"
+  ],
+  "package_manifests": [
+    "package.json"
+  ],
+  "enforcement_globs": {
+    "ci_workflows": ".github/workflows/*"
+  },
+  "truth_commands": [
+    {
+      "name": "root_test",
+      "cwd": ".",
+      "command": "npm test",
+      "timeout_seconds": 180
+    },
+    {
+      "name": "root_lint",
+      "cwd": ".",
+      "command": "npm run lint",
+      "timeout_seconds": 180
+    },
+    {
+      "name": "root_build",
+      "cwd": ".",
+      "command": "npm run build",
+      "timeout_seconds": 180
+    }
+  ],
+  "test_globs": {
+    "root": "**/*.test.*"
+  },
+  "boundary_violation_globs": {},
+  "doc_drift_checks": [],
+  "oversized_thresholds": [
+    300,
+    500,
+    800
+  ],
+  "source_file_extensions": [
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".py",
+    ".md",
+    ".sh"
+  ]
+}

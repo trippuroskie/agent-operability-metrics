@@ -1,0 +1,17 @@
+{
+  "name": "agent-operability-metrics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Config-driven collector for agent-operability metrics across codebases.",
+  "license": "MIT",
+  "scripts": {
+    "check": "python3 scripts/compare-agent-metrics.py --before metrics/current.json --after metrics/current.json --pretty"
+  },
+  "keywords": [
+    "agent-native",
+    "agent-operability",
+    "metrics",
+    "repository",
+    "migration"
+  ]
+}

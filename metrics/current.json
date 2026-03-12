@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "repo": {
+    "root": "/Users/trippuroskie/Desktop/projects-new/bill-splitter",
+    "git_sha": "3d6bf321f600644cfdcd3c9772ce7a4ba89b8d41",
+    "branch": "main",
+    "generated_at": "2026-03-12T13:05:12.506601+00:00"
+  },
+  "inventory": {
+    "tracked_files": 312,
+    "tracked_markdown_files": 21,
+    "tracked_typescript_files": 70,
+    "tracked_javascript_files": 40,
+    "tracked_test_files": 9
+  },
+  "legibility": {
+    "authoritative_surface_ratio": 0.7276,
+    "authoritative_file_count": 227,
+    "search_noise_ratio": 0.2692,
+    "noise_counts": {
+      "old_files": 28,
+      "vite_cache_files": 22,
+      "receipt_fixture_files": 7,
+      "uploaded_runtime_files": 26,
+      "backend_result_files": 1
+    },
+    "duplicate_source_pairs": {
+      "count": 26,
+      "examples": [
+        "apps/web/src/App",
+        "apps/web/src/components/AuthButton",
+        "apps/web/src/components/AuthModal",
+        "apps/web/src/components/BillList",
+        "apps/web/src/components/BillSummaryView/BillSummaryView",
+        "apps/web/src/components/BillSummaryView/CollaboratorCard",
+        "apps/web/src/components/BillSummaryView/HeroSection",
+        "apps/web/src/components/BillSummaryView/ReceiptTotalCard",
+        "apps/web/src/components/BillSummaryView/SummaryHeader",
+        "apps/web/src/components/BillSummaryView/index",
+        "apps/web/src/components/BillView",
+        "apps/web/src/components/LandingPage",
+        "apps/web/src/components/PasswordSetupPrompt",
+        "apps/web/src/components/UploadReceipt",
+        "apps/web/src/config/featureFlags",
+        "apps/web/src/config/posthog",
+        "apps/web/src/context/AuthContext",
+        "apps/web/src/hooks/useBills",
+        "apps/web/src/lib/api",
+        "apps/web/src/lib/guestStorage",
+        "apps/web/src/lib/supabaseClient",
+        "apps/web/src/main",
+        "apps/web/src/utils/analytics",
+        "apps/web/src/utils/billCalculations",
+        "apps/web/src/utils/collaboratorColors"
+      ]
+    },
+    "required_docs": {
+      "required_count": 8,
+      "present_count": 0,
+      "missing": [
+        "AGENTS.md",
+        "docs/architecture/README.md",
+        "docs/architecture/repo-map.md",
+        "docs/references/commands.md",
+        "docs/references/testing.md",
+        "docs/QUALITY_SCORE.md",
+        "docs/RELIABILITY.md",
+        "docs/SECURITY.md"
+      ]
+    },
+    "boundary_purity_violations": {
+      "total": 2,
+      "by_rule": {
+        "backend_frontend_files": 2,
+        "tracked_ci_workflows": 0
+      }
+    },
+    "documentation_drift": {
+      "total_matches": 1,
+      "checks": [
+        {
+          "name": "legacy_python_runtime_mentions",
+          "match_count": 1,
+          "matching_files": [
+            ".cursorrules"
+          ]
+        }
+      ]
+    }
+  },
+  "enforcement": {
+    "package_script_counts": {
+      "package.json": 10,
+      "apps/backend/package.json": 8,
+      "apps/web/package.json": 7,
+      "apps/mobile/package.json": 6,
+      "packages/shared/package.json": 3
+    },
+    "packages_with_build_script": 5,
+    "packages_with_lint_script": 5,
+    "packages_with_test_script": 3
+  },
+  "reliability": {
+    "command_truthfulness_score": 0.0,
+    "truth_commands": [
+      {
+        "name": "root_test",
+        "command": "npm test",
+        "cwd": ".",
+        "exit_code": 1,
+        "duration_ms": 3586,
+        "timed_out": false,
+        "stdout_preview": "  \u2192 Cannot read properties of undefined (reading 'id')\n\n Test Files  6 failed | 2 passed (8)\n      Tests  69 failed | 21 passed (90)\n   Start at  07:05:14\n   Duration  524ms (transform 307ms, setup 1.69s, collect 795ms, tests 124ms, environment 1ms, prepare 478ms)\n\n\u001b[31m\u2717 Backend API Tests failed\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[33mRunning Web Frontend Tests...\u001b[0m\n\u001b[0m----------------------------------------\u001b[0m\n\n> @bill-splitter/web@0.0.1 test\n> vitest run\n\n\n RUN  v1.6.1 /Users/trippuroskie/Desktop/projects-new/bill-splitter/apps/web\n\n \u2713 tests/utils/billCalculations.test.ts  (27 tests) 3ms\n\n Test Files  1 passed (1)\n      Tests  27 passed (27)\n   Start at  07:05:15\n   Duration  451ms (transform 24ms, setup 62ms, collect 16ms, tests 3ms, environment 154ms, prepare 36ms)\n\n\u001b[32m\u2713 Web Frontend Tests passed\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[34m========================================\u001b[0m\n\u001b[34mTest Summary\u001b[0m\n\u001b[34m========================================\u001b[0m\n\u001b[0mTotal Test Suites: 2\u001b[0m\n\u001b[32mPassed: 1\u001b[0m\n\u001b[31mFailed: 1\u001b[0m\n",
+        "stderr_preview": "(snake_case \u2194 camelCase) work correctly\nTypeError: Cannot read properties of undefined (reading 'id')\n \u276f tests/integration/e2e.test.ts:173:50\n    171|       });\n    172| \n    173|       const response = await client.getBill(bill.id);\n       |                                                  ^\n    174|       \n    175|       // Backend returns snake_case\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[69/69]\u23af\n\nnpm error Lifecycle script `test` failed with error:\nnpm error code 1\nnpm error path /Users/trippuroskie/Desktop/projects-new/bill-splitter/apps/backend\nnpm error workspace @bill-splitter/backend@0.0.1\nnpm error location /Users/trippuroskie/Desktop/projects-new/bill-splitter/apps/backend\nnpm error command failed\nnpm error command sh -c vitest run\nnpm warn Unknown env config \"devdir\". This will stop working in the next major version of npm.\n[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`\n"
+      },
+      {
+        "name": "root_lint",
+        "command": "npm run lint",
+        "cwd": ".",
+        "exit_code": 127,
+        "duration_ms": 106,
+        "timed_out": false,
+        "stdout_preview": "\n> bill-splitter@1.0.0 lint\n> turbo lint\n\n",
+        "stderr_preview": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm.\nsh: turbo: command not found\n"
+      },
+      {
+        "name": "root_build",
+        "command": "npm run build",
+        "cwd": ".",
+        "exit_code": 127,
+        "duration_ms": 104,
+        "timed_out": false,
+        "stdout_preview": "\n> bill-splitter@1.0.0 build\n> turbo build\n\n",
+        "stderr_preview": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm.\nsh: turbo: command not found\n"
+      }
+    ],
+    "test_file_counts": {
+      "backend": 8,
+      "web": 1,
+      "mobile": 0
+    }
+  },
+  "changeability": {
+    "oversized_file_counts": {
+      "300": 14,
+      "500": 9,
+      "800": 3
+    },
+    "largest_files": [
+      {
+        "lines": 1795,
+        "path": "apps/web/src/components/BillView.tsx"
+      },
+      {
+        "lines": 1077,
+        "path": "apps/web/src/components/BillView.js"
+      },
+      {
+        "lines": 919,
+        "path": "apps/backend/src/server.ts"
+      },
+      {
+        "lines": 670,
+        "path": "docs/STYLES.md"
+      },
+      {
+        "lines": 636,
+        "path": "apps/web/src/components/LandingPage.tsx"
+      },
+      {
+        "lines": 534,
+        "path": "apps/web/tests/utils/billCalculations.test.ts"
+      },
+      {
+        "lines": 531,
+        "path": "docs/PRD.md"
+      },
+      {
+        "lines": 525,
+        "path": "docs/MARKETING_AND_SALES_PLAN.md"
+      },
+      {
+        "lines": 523,
+        "path": "apps/mobile/app/screens/BillScreen.tsx"
+      },
+      {
+        "lines": 418,
+        "path": "apps/backend/src/receipt-processor.ts"
+      }
+    ],
+    "console_calls_in_active_code": 126,
+    "safeparse_calls": 8,
+    "files_importing_zod": 2
+  }
+}

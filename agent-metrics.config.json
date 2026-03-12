@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "authoritative_roots": [
+    "apps/backend",
+    "apps/web",
+    "apps/mobile",
+    "packages/shared",
+    "api",
+    "scripts",
+    "docs"
+  ],
+  "active_code_roots": [
+    "apps/backend/src",
+    "apps/web/src",
+    "apps/mobile/app",
+    "packages/shared/src",
+    "api",
+    "scripts"
+  ],
+  "noise_globs": {
+    "old_files": "old/**",
+    "vite_cache_files": "apps/web/.vite/**",
+    "receipt_fixture_files": "receipts/**",
+    "uploaded_runtime_files": "uploads/**",
+    "backend_result_files": "apps/backend/results/**"
+  },
+  "duplicate_source_roots": [
+    "apps/web/src"
+  ],
+  "required_docs": [
+    "AGENTS.md",
+    "docs/architecture/README.md",
+    "docs/architecture/repo-map.md",
+    "docs/references/commands.md",
+    "docs/references/testing.md",
+    "docs/QUALITY_SCORE.md",
+    "docs/RELIABILITY.md",
+    "docs/SECURITY.md"
+  ],
+  "package_manifests": [
+    "package.json",
+    "apps/backend/package.json",
+    "apps/web/package.json",
+    "apps/mobile/package.json",
+    "packages/shared/package.json"
+  ],
+  "enforcement_globs": {
+    "ci_workflows": ".github/workflows/*"
+  },
+  "truth_commands": [
+    {
+      "name": "root_test",
+      "cwd": ".",
+      "command": "npm test",
+      "timeout_seconds": 180
+    },
+    {
+      "name": "root_lint",
+      "cwd": ".",
+      "command": "npm run lint",
+      "timeout_seconds": 180
+    },
+    {
+      "name": "root_build",
+      "cwd": ".",
+      "command": "npm run build",
+      "timeout_seconds": 180
+    }
+  ],
+  "test_globs": {
+    "backend": "apps/backend/tests/**/*.test.ts",
+    "web": "apps/web/tests/**/*.test.ts",
+    "mobile": "apps/mobile/**/*.test.ts"
+  },
+  "boundary_violation_globs": {
+    "backend_frontend_files": "{apps/backend/src/*.tsx,apps/backend/src/**/*.tsx,apps/backend/src/*.jsx,apps/backend/src/**/*.jsx}"
+  },
+  "doc_drift_checks": [
+    {
+      "name": "legacy_python_runtime_mentions",
+      "file_glob": "{README.md,TESTING.md,README-TESTS.md,.cursorrules,docs/**/*.md}",
+      "patterns": [
+        "python app.py",
+        "gemini_call.py",
+        "bill_splitter.html",
+        "db/"
+      ]
+    }
+  ],
+  "oversized_thresholds": [
+    300,
+    500,
+    800
+  ],
+  "source_file_extensions": [
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".py",
+    ".md",
+    ".sh"
+  ]
+}
